@@ -57,6 +57,18 @@ const ContactPage = () => {
     }, 2000);
   };
 
+  // Company contact details (updated)
+  const COMPANY_NAME = "Ditto Code Studio";
+  const COMPANY_EMAIL = "karanrana620193@gmail.com";
+  const COMPANY_PHONE_DISPLAY = "+91 9798316854";
+  const COMPANY_PHONE_TEL = "tel:+919798316854"; // anchor href
+  const OFFICE_ADDRESS_LINE1 = "Sector 2, Near Lalpur Chowk";
+  const OFFICE_ADDRESS_LINE2 = "Ranchi, Jharkhand, India";
+  // Ranchi coordinates (approx)
+  const RANCHI_LAT = 23.3441;
+  const RANCHI_LNG = 85.3096;
+  const MAP_DIRECTIONS_LINK = `https://www.google.com/maps/dir/?api=1&destination=${RANCHI_LAT},${RANCHI_LNG}`;
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Hero Header Section */}
@@ -95,9 +107,10 @@ const ContactPage = () => {
               </span>
             </h1>
 
-            <p className="text-xl md:text-2xl text-blue-100 mb-12 leading-relaxed max-w-3xl mx-auto">
-              Ready to start your next project? We'd love to hear from you. Send
-              us a message and we'll respond as soon as possible.
+            <p className="text-xl md:text-2xl text-blue-100 mb-6 leading-relaxed max-w-3xl mx-auto">
+              Ready to start your next project with {COMPANY_NAME}? We'd love to
+              hear from you. Send us a message and we'll respond as soon as
+              possible.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
@@ -127,16 +140,18 @@ const ContactPage = () => {
                 icon: <Mail className="w-8 h-8" />,
                 title: "Email Us",
                 description: "Drop us a line anytime",
-                contact: "hello@company.com",
+                contact: COMPANY_EMAIL,
                 action: "Send Email",
+                href: `mailto:${COMPANY_EMAIL}`,
                 gradient: "from-blue-500 to-cyan-500",
               },
               {
                 icon: <Phone className="w-8 h-8" />,
                 title: "Call Us",
                 description: "Speak with our team",
-                contact: "+91 7392813136",
+                contact: COMPANY_PHONE_DISPLAY,
                 action: "Call Now",
+                href: COMPANY_PHONE_TEL,
                 gradient: "from-green-500 to-emerald-500",
               },
               {
@@ -145,14 +160,16 @@ const ContactPage = () => {
                 description: "Get instant support",
                 contact: "Available 24/7",
                 action: "Start Chat",
+                href: "#chat", // you can wire to chat widget
                 gradient: "from-purple-500 to-pink-500",
               },
               {
                 icon: <Home className="w-8 h-8" />,
                 title: "Visit Us",
                 description: "Our office location",
-                contact: "Gorakhpur, UP",
+                contact: `${OFFICE_ADDRESS_LINE1}, Ranchi`,
                 action: "Get Directions",
+                href: MAP_DIRECTIONS_LINK,
                 gradient: "from-orange-500 to-red-500",
               },
             ].map((item, index) => (
@@ -168,13 +185,33 @@ const ContactPage = () => {
                   </h3>
                   <p className="text-gray-600 mb-4">{item.description}</p>
                   <p className="text-gray-800 font-semibold mb-4 break-words">
-                    {item.contact}
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        className="hover:underline"
+                        target={
+                          item.href.startsWith("http") ? "_blank" : "_self"
+                        }
+                        rel="noopener noreferrer"
+                      >
+                        {item.contact}
+                      </a>
+                    ) : (
+                      item.contact
+                    )}
                   </p>
-                  <button
-                    className={`w-full py-3 px-4 rounded-xl bg-gradient-to-r ${item.gradient} text-white font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105`}
+                  <a
+                    href={item.href || "#"}
+                    className={`inline-flex items-center justify-center w-full py-3 px-4 rounded-xl bg-gradient-to-r ${item.gradient} text-white font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105`}
+                    target={
+                      item.href && item.href.startsWith("http")
+                        ? "_blank"
+                        : "_self"
+                    }
+                    rel="noopener noreferrer"
                   >
                     {item.action}
-                  </button>
+                  </a>
                 </div>
               </div>
             ))}
@@ -190,20 +227,21 @@ const ContactPage = () => {
               Find Us Here
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Located in the heart of Gorakhpur, we're easily accessible and
-              ready to welcome you.
+              Located in Ranchi, Jharkhand — we're easily accessible and ready
+              to welcome you.
             </p>
           </div>
 
           <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
             <div className="h-[500px] relative">
               <iframe
-                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d113966.78628093463!2d83.410435!3d26.793412!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3991446a0c332489%3A0x1ff3f97fdcc6bfa2!2sGorakhpur%2C%20Uttar%20Pradesh!5e0!3m2!1sen!2sin!4v1742854370245!5m2!1sen!2sin"
+                src={`https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d113966.78628093463!2d${RANCHI_LNG}!3d${RANCHI_LAT}!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDIwJzQwLjAiTiA4NcKwMTgnMzAuMCJF!5e0!3m2!1sen!2sin!4v1600000000000`}
                 className="w-full h-full"
                 style={{ border: 0 }}
                 allowFullScreen=""
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                title={`${COMPANY_NAME} Location - Ranchi`}
               ></iframe>
 
               {/* Map Overlay Card */}
@@ -212,15 +250,40 @@ const ContactPage = () => {
                   <div className="p-2 bg-blue-100 rounded-full">
                     <MapPin className="w-5 h-5 text-blue-600" />
                   </div>
-                  <h3 className="font-bold text-gray-800">Our Location</h3>
+                  <div>
+                    <h3 className="font-bold text-gray-800">{COMPANY_NAME}</h3>
+                    <p className="text-sm text-gray-600">
+                      {OFFICE_ADDRESS_LINE1}
+                    </p>
+                  </div>
                 </div>
                 <p className="text-gray-600 text-sm leading-relaxed">
-                  160 Sonaura, Bujurg, Campierganj
+                  {OFFICE_ADDRESS_LINE1}
                   <br />
-                  Gorakhpur-273158
-                  <br />
-                  Uttar Pradesh, India
+                  {OFFICE_ADDRESS_LINE2}
                 </p>
+                <div className="mt-4 flex gap-2">
+                  <a
+                    href={COMPANY_PHONE_TEL}
+                    className="text-sm px-3 py-2 bg-blue-50 rounded-md text-blue-700 font-semibold"
+                  >
+                    Call
+                  </a>
+                  <a
+                    href={`mailto:${COMPANY_EMAIL}`}
+                    className="text-sm px-3 py-2 bg-blue-50 rounded-md text-blue-700 font-semibold"
+                  >
+                    Email
+                  </a>
+                  <a
+                    href={MAP_DIRECTIONS_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm px-3 py-2 bg-blue-50 rounded-md text-blue-700 font-semibold"
+                  >
+                    Directions
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -236,13 +299,13 @@ const ContactPage = () => {
                 Send Us a Message
               </h2>
               <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                Have a project in mind? Fill out the form below and we'll get
-                back to you within 24 hours.
+                Have a project in mind? Fill out the form below and{" "}
+                {COMPANY_NAME} will get back to you within 24 hours.
               </p>
             </div>
 
             <div className="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
-              <div className="p-8 md:p-12">
+              <form onSubmit={handleSubmit} className="p-8 md:p-12">
                 <div className="space-y-8">
                   {/* Name Fields */}
                   <div className="grid md:grid-cols-2 gap-6">
@@ -382,13 +445,13 @@ const ContactPage = () => {
                         Message Sent Successfully!
                       </h3>
                       <p className="text-green-600">
-                        Thank you for reaching out. We'll get back to you within
-                        24 hours.
+                        Thank you for reaching out to {COMPANY_NAME}. We'll get
+                        back to you within 24 hours.
                       </p>
                     </div>
                   )}
                 </div>
-              </div>
+              </form>
             </div>
           </div>
         </div>
@@ -424,8 +487,7 @@ const ContactPage = () => {
               {
                 icon: <Award className="w-12 h-12 text-blue-600" />,
                 title: "Proven Results",
-                description:
-                  "Trusted by over 1000+ satisfied clients across various industries.",
+                description: `Trusted by over 1000+ satisfied clients — ${COMPANY_NAME}.`,
               },
             ].map((item, index) => (
               <div key={index} className="text-center">

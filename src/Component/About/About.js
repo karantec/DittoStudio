@@ -14,13 +14,14 @@ const AboutUs = () => {
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-6xl font-bold mb-6 leading-tight text-white tracking-tight">
-              About Tesod{" "}
+              About Ditto Code Studio
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-purple-200">
-                Technology
+                — Building performant digital products
               </span>
             </h1>
             <p className="text-2xl text-blue-100 font-light">
-              Innovating for a better tomorrow since 2015
+              7 years freelancing · 100+ US projects · 150+ projects across
+              India
             </p>
           </div>
         </div>
@@ -50,28 +51,29 @@ const AboutUs = () => {
             <p>
               At{" "}
               <span className="text-blue-600 font-semibold">
-                Tesod Technology Private Limited
+                Ditto Code Studio
               </span>
-              , we are committed to revolutionizing the digital landscape with
-              cutting-edge{" "}
-              <span className="text-blue-600 font-semibold">
-                web development, Android app development, and digital marketing
-                solutions
-              </span>
-              . Our expertise spans across multiple domains, ensuring businesses
-              achieve their goals with high-performance digital solutions.
+              , we craft high-performance web and mobile solutions for
+              businesses that demand reliability and growth. Over the past 7
+              years as a freelancer-led studio, we've successfully delivered
+              100+ projects for US clients and 150+ projects across India —
+              helping startups and enterprises scale with thoughtful engineering
+              and clear product thinking.
             </p>
+
             <p>
-              Founded in 2015, Tesod Technology began with a simple mission: to
-              create innovative solutions that solve real-world problems. What
-              started as a small team of passionate engineers has grown into a
-              leading technology company trusted by businesses worldwide.
+              Founded by experienced engineers and product builders, Ditto Code
+              Studio focuses on building practical digital products: scalable
+              web applications, native and cross-platform mobile apps, and
+              result-driven digital marketing. We combine design sensibility
+              with robust engineering to deliver measurable outcomes.
             </p>
+
             <p>
-              Through dedication to excellence and customer-focused innovation,
-              we've established ourselves as pioneers in digital transformation.
-              Our journey continues as we push the boundaries of what's
-              possible.
+              Our approach is straightforward: understand the user, iterate
+              quickly, and ship reliable software that grows with your business.
+              We partner with clients through the full lifecycle — from concept
+              to launch and long-term support.
             </p>
           </div>
         </div>
@@ -80,7 +82,7 @@ const AboutUs = () => {
         <div className="mb-24">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold text-gray-800 inline-block relative">
-              Our Mission
+              Our Mission n{" "}
               <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500"></div>
             </h2>
           </div>
@@ -100,16 +102,10 @@ const AboutUs = () => {
             </div>
 
             <p className="text-2xl text-gray-700 leading-relaxed max-w-4xl mx-auto text-center relative z-10 font-light">
-              At Tesod Technology, we are committed to developing cutting-edge
-              solutions that empower businesses to thrive in the digital age. We
-              believe in technology that is{" "}
-              <span className="text-blue-600 font-medium">accessible</span>,{" "}
-              <span className="text-indigo-600 font-medium">sustainable</span>,
-              and makes a{" "}
-              <span className="text-purple-600 font-medium">
-                positive impact
-              </span>{" "}
-              on society.
+              At Ditto Code Studio, our mission is to build accessible,
+              sustainable, and impactful technology that helps businesses grow.
+              We prioritize clarity, performance, and long-term partnerships —
+              delivering products that users love and teams rely on.
             </p>
           </div>
         </div>
@@ -129,8 +125,8 @@ const AboutUs = () => {
               <div className="bg-white rounded-2xl shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2 overflow-hidden h-full flex flex-col">
                 {/* Image replacing the gradient div and SVG */}
                 <div className="h-48 overflow-hidden">
-                  <img 
-                    src="/web.jpg" 
+                  <img
+                    src="/web.jpg"
                     alt="Web Development"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -166,8 +162,8 @@ const AboutUs = () => {
               <div className="bg-white rounded-2xl shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2 overflow-hidden h-full flex flex-col">
                 {/* Image replacing the gradient div and SVG */}
                 <div className="h-48 overflow-hidden">
-                  <img 
-                    src="/android.jpg" 
+                  <img
+                    src="/android.jpg"
                     alt="Android App Development"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -202,8 +198,8 @@ const AboutUs = () => {
               <div className="bg-white rounded-2xl shadow-lg transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-2 overflow-hidden h-full flex flex-col">
                 {/* Image replacing the gradient div and SVG */}
                 <div className="h-48 overflow-hidden">
-                  <img 
-                    src="/digital.jpg" 
+                  <img
+                    src="/digital.jpg"
                     alt="Digital Marketing"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -339,11 +335,11 @@ const AboutUs = () => {
               </svg>
 
               <p className="text-2xl font-light text-gray-700 leading-relaxed mb-6">
-                Tesod Technology transformed our digital presence completely.
-                Their team developed a cutting-edge web platform that increased
-                our conversions by 40% and a mobile app that our customers love.
-                Their attention to detail and customer-focused approach exceeded
-                our expectations.
+                "Ditto Code Studio transformed our digital presence completely.
+                Their team shipped a performant web platform that increased our
+                conversions by 40% and a mobile app our customers love. Their
+                attention to detail and product-first approach exceeded
+                expectations."
               </p>
 
               <div className="flex items-center">
@@ -376,6 +372,7 @@ const AboutUs = () => {
                 Let's collaborate to create innovative solutions that drive your
                 business forward.
               </p>
+
               <div className="flex flex-col sm:flex-row justify-center gap-4">
                 <button className="px-8 py-3 bg-white text-blue-700 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 text-lg">
                   Contact Us
@@ -384,6 +381,11 @@ const AboutUs = () => {
                   View Our Work
                 </button>
               </div>
+
+              <p className="mt-6 text-sm text-blue-100">
+                7 years freelancing • 100+ US projects • 150+ projects across
+                India
+              </p>
             </div>
           </div>
         </div>

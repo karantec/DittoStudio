@@ -55,9 +55,9 @@ const Footer = () => {
   ];
 
   return (
-    <footer className="bg-gradient-to-b from-slate-900 to-black text-white">
+    <footer className="bg-gradient-to-b from-purple-900 via-purple-950 to-black text-white">
       {/* Top Pattern */}
-      <div className="h-1 bg-gradient-to-r from-blue-400 via-blue-500 to-blue-600"></div>
+      <div className="h-1 bg-gradient-to-r from-pink-400 via-purple-500 to-purple-600"></div>
 
       <div className="container mx-auto px-6 py-16">
         {/* Main Footer Content */}
@@ -66,11 +66,9 @@ const Footer = () => {
           <div className="space-y-6">
             {/* Company Logo */}
             <div>
-              <img
-                src="/logo2.png"
-                alt="Tesod Technology Logo"
-                className="w-48 h-auto"
-              />
+              <h2 className="text-3xl font-bold bg-gradient-to-r from-pink-400 to-purple-500 bg-clip-text text-transparent">
+                Ditto Code Studio
+              </h2>
             </div>
 
             {/* Description */}
@@ -84,28 +82,26 @@ const Footer = () => {
             {/* Contact Info */}
             <div className="space-y-4 pt-2">
               <div className="flex items-start">
-                <MapPin className="mr-3 h-5 w-5 text-blue-400 flex-shrink-0 mt-1" />
+                <MapPin className="mr-3 h-5 w-5 text-pink-400 flex-shrink-0 mt-1" />
                 <span className="text-sm text-gray-300">
-                  160 Sonaura, Bujurg, Campierganj
+                  Ranchi
                   <br />
-                  Gorakhpur-273158
-                  <br />
-                  Uttar Pradesh, India
+                  Jharkhand, India
                 </span>
               </div>
               <div className="flex items-center">
-                <Phone className="mr-3 h-5 w-5 text-blue-400 flex-shrink-0" />
+                <Phone className="mr-3 h-5 w-5 text-pink-400 flex-shrink-0" />
                 <span className="text-sm text-gray-300 hover:text-white transition-colors">
-                  +91 7392813136
+                  +91 XXXXXXXXXX
                 </span>
               </div>
               <div className="flex items-center">
-                <Mail className="mr-3 h-5 w-5 text-blue-400 flex-shrink-0" />
+                <Mail className="mr-3 h-5 w-5 text-pink-400 flex-shrink-0" />
                 <a
-                  href="mailto:info@tesodtechnology.com"
+                  href="mailto:info@dittocodestudio.com"
                   className="text-sm text-gray-300 hover:text-white transition-colors"
                 >
-                  support@tesodtechnology.com, tesodtechnology@gmail.com
+                  info@dittocodestudio.com
                 </a>
               </div>
             </div>
@@ -114,28 +110,28 @@ const Footer = () => {
             <div className="pt-2">
               <div className="flex space-x-4">
                 <a
-                  href="https://www.facebook.com/people/Tesod-Technology-Private-Limited/100091670361574/?mibextid=ZbWKwL"
-                  className="bg-blue-600/20 p-2 rounded-full hover:bg-blue-600/40 transition-all"
+                  href="#"
+                  className="bg-purple-600/20 p-2 rounded-full hover:bg-purple-600/40 transition-all"
                 >
-                  <Facebook className="h-5 w-5 text-blue-400" />
-                </a>
-                <a
-                  href="https://x.com/TesodTechnology"
-                  className="bg-blue-600/20 p-2 rounded-full hover:bg-blue-600/40 transition-all"
-                >
-                  <Twitter className="h-5 w-5 text-blue-400" />
-                </a>
-                <a
-                  href="https://www.instagram.com/tesodtechnology/"
-                  className="bg-blue-600/20 p-2 rounded-full hover:bg-blue-600/40 transition-all"
-                >
-                  <Instagram className="h-5 w-5 text-blue-400" />
+                  <Facebook className="h-5 w-5 text-pink-400" />
                 </a>
                 <a
                   href="#"
-                  className="bg-blue-600/20 p-2 rounded-full hover:bg-blue-600/40 transition-all"
+                  className="bg-purple-600/20 p-2 rounded-full hover:bg-purple-600/40 transition-all"
                 >
-                  <Linkedin className="h-5 w-5 text-blue-400" />
+                  <Twitter className="h-5 w-5 text-pink-400" />
+                </a>
+                <a
+                  href="#"
+                  className="bg-purple-600/20 p-2 rounded-full hover:bg-purple-600/40 transition-all"
+                >
+                  <Instagram className="h-5 w-5 text-pink-400" />
+                </a>
+                <a
+                  href="#"
+                  className="bg-purple-600/20 p-2 rounded-full hover:bg-purple-600/40 transition-all"
+                >
+                  <Linkedin className="h-5 w-5 text-pink-400" />
                 </a>
               </div>
             </div>
@@ -146,7 +142,7 @@ const Footer = () => {
             <div key={section.title} className="mt-6 md:mt-0">
               <h3 className="font-bold mb-6 text-lg relative">
                 <span className="relative z-10">{section.title}</span>
-                <span className="absolute bottom-0 left-0 w-12 h-1 bg-blue-500"></span>
+                <span className="absolute bottom-0 left-0 w-12 h-1 bg-gradient-to-r from-pink-500 to-purple-500"></span>
               </h3>
               <ul className="space-y-3">
                 {section.links.map((link) => (
@@ -156,9 +152,9 @@ const Footer = () => {
                   >
                     <a
                       href="#"
-                      className="text-gray-300 hover:text-blue-400 transition-colors flex items-center"
+                      className="text-gray-300 hover:text-pink-400 transition-colors flex items-center"
                     >
-                      <ChevronRight className="h-4 w-4 mr-2 text-blue-500" />
+                      <ChevronRight className="h-4 w-4 mr-2 text-purple-500" />
                       {link}
                     </a>
                   </li>
@@ -171,7 +167,7 @@ const Footer = () => {
         {/* Copyright */}
         <div className="mt-16 pt-6 border-t border-gray-800 flex flex-col md:flex-row justify-between items-center">
           <p className="text-sm text-gray-400">
-            © 2025 Tesod Technology. All Rights Reserved.
+            © 2025 Ditto Code Studio. All Rights Reserved.
           </p>
           <div className="flex space-x-4 mt-4 md:mt-0">
             <a

@@ -33,20 +33,20 @@ const App = () => {
         <Route path="/" element={<MainPage />} />
         <Route path="/about" element={<AboutUs />} />
         <Route path="/testimonial" element={<TestimonialsPage />} />
-        <Route path="/career" element={<Career />} />
-        <Route path="/team" element={<TeamPage />} />
+        {/* <Route path="/career" element={<Career />} /> */}
+        {/* <Route path="/team" element={<TeamPage />} />
         <Route path="/schedule" element={<Schedule />} />
         <Route path="/Internship" element={<Career />} />
-        <Route path="/career" element={<InternshipApplication />} />
+        <Route path="/career" element={<InternshipApplication />} /> */}
         <Route path="/services" element={<Services />} />
-        <Route path="/ourworkvideo" element={<OurWorkVideo />} />
-        <Route path="/job" element={<JobOpenings />} />
+        {/* <Route path="/ourworkvideo" element={<OurWorkVideo />} />
+        <Route path="/job" element={<JobOpenings />} /> */}
         <Route path="/work" element={<Work />} />
-        <Route path="/gallery" element={<Gallery />} />
-        <Route path="/blog" element={<BlogPage />} />
-        <Route path="/case-study" element={<Portfolio />} />
-        <Route path="/product" element={<ProductCard />} />
-        <Route path="/zip" element={<ProductCards />} />
+        {/* <Route path="/gallery" element={<Gallery />} />
+        <Route path="/blog" element={<BlogPage />} /> */}
+        {/* <Route path="/case-study" element={<Portfolio />} />
+        <Route path="/product" element={<ProductCard />} /> */}
+        {/* <Route path="/zip" element={<ProductCards />} /> */}
         <Route path="/contact" element={<ContactSection />} />
         <Route path="/products" element={<Products />} />
       </Routes>

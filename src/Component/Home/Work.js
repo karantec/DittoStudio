@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ArrowRight,
@@ -9,77 +9,117 @@ import {
   Filter,
 } from "lucide-react";
 
+const CATEGORIES = [
+  "All",
+  "Apps",
+  "Website",
+  "Softwares",
+  "Logo",
+  "Google ads",
+  "InstaAds",
+  "Facebook ads",
+  "Seo",
+  "Other digital marketing services",
+];
+
+// raw URL list you provided + wrio-web
+const PROJECT_URLS = [
+  "https://staylonbeauty.in/",
+  "https://training.desiqna.in/",
+  "https://coursedesiqna.in/",
+  "https://www.codelegal.in/",
+  "https://www.lets-code.co.in/",
+  "https://letsresource.in/",
+  "https://letsremotejob.com/",
+  "https://www.nextinvision.in/",
+  "https://www.tesodtechnology.com/",
+  "https://stock-dashboard-sandy.vercel.app/",
+  "https://minutos.shop/",
+  "https://minutos.in/",
+  "https://admin.minutos.shop/",
+  "https://www.vendor.minutos.shop/",
+  "https://videsiqna.in/",
+  "https://dsa-sheet-roan.vercel.app/",
+  "https://nothingbefore.in/",
+  "https://skykumb.vercel.app/",
+  "https://travelworld.shuence.com/",
+  "https://dc-voyawander.vercel.app/",
+  "https://devmarket.in/",
+  "https://mytravel.bookingcore.co/",
+  "https://mellifluous-daifuku-7a7813.netlify.app/",
+  "https://book2500-xi.vercel.app/",
+  "https://www.shringarkay.com/",
+  "https://home-service.onrender.com/",
+  "https://full-stack-ecommerce-clothing-web.vercel.app/products",
+  "https://mern-ecommerce-frontend-gamma.vercel.app/login",
+  "https://binkeyit-full-stack-ydrn.vercel.app/",
+  "https://sanjaycatering-git-main-karananus-projects.vercel.app/",
+  "https://ddplanner.in/",
+  "https://www.tesodtechnology.com/",
+  "https://badsha-bangles-g1f2.vercel.app/",
+  "https://nation-first9.vercel.app/",
+  "https://wrio-web.vercel.app/",
+];
+
+// helpers to create readable titles and placeholder images
+const getTitleFromUrl = (url) => {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    const namePart = host.split(".")[0];
+    // make title nice: replace hyphens/underscores, uppercase words
+    return namePart
+      .replace(/[-_]/g, " ")
+      .replace(/\b\w/g, (c) => c.toUpperCase())
+      .replace(/\d+/g, "")
+      .trim();
+  } catch {
+    return url;
+  }
+};
+
+const getPlaceholder = (title) =>
+  `https://via.placeholder.com/1200x800?text=${encodeURIComponent(title)}`;
+
+// Build the static works array from your URLs
+const STATIC_WORKS = PROJECT_URLS.map((url, idx) => {
+  const title = getTitleFromUrl(url) || `Project ${idx + 1}`;
+  return {
+    _id: `w-${idx + 1}`,
+    title,
+    category: "Website",
+    image: getPlaceholder(title),
+    description: `Live project — ${url}`,
+    createdAt: new Date().toISOString(),
+    link: url,
+  };
+});
+
+const getIconForCategory = (category) => {
+  const categoryLower = (category || "").toLowerCase();
+  if (categoryLower.includes("website") || categoryLower.includes("web")) {
+    return <Briefcase className="w-6 h-6 text-indigo-600" />;
+  } else if (categoryLower.includes("ads") || categoryLower.includes("seo")) {
+    return <Clock className="w-6 h-6 text-indigo-600" />;
+  } else {
+    return <Award className="w-6 h-6 text-indigo-600" />;
+  }
+};
+
 const Works = () => {
-  const [works, setWorks] = useState([]);
-  const [filteredWorks, setFilteredWorks] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [works] = useState(STATIC_WORKS);
+  const [filteredWorks, setFilteredWorks] = useState(STATIC_WORKS);
   const [hoveredIndex, setHoveredIndex] = useState(null);
   const [activeCategory, setActiveCategory] = useState("All");
   const navigate = useNavigate();
 
-  // Define categories - using the ones from your sample data
-  const categories = [
-    "All",
-    "Apps",
-    "Website",
-    "Softwares",
-    "Logo",
-    "Google ads",
-    "InstaAds",
-    "Facebook ads",
-    "Seo",
-    "Other digital marketing services",
-  ];
-
-  useEffect(() => {
-    const fetchWorks = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(
-          "https://backend.tesodtechnology.com/works"
-        );
-
-        if (!response.ok) {
-          throw new Error("Failed to fetch works");
-        }
-
-        const data = await response.json();
-        setWorks(data);
-        setFilteredWorks(data); // Initialize filtered works with all works
-        setLoading(false);
-      } catch (error) {
-        setError(error.message);
-        setLoading(false);
-      }
-    };
-
-    fetchWorks();
-  }, []);
-
-  // Filter works based on category
   const filterWorks = (category) => {
     setActiveCategory(category);
-
     if (category === "All") {
       setFilteredWorks(works);
       return;
     }
-
     const filtered = works.filter((work) => work.category === category);
     setFilteredWorks(filtered);
-  };
-
-  const getIconForCategory = (category) => {
-    const categoryLower = category?.toLowerCase() || "";
-
-    if (categoryLower.includes("website") || categoryLower.includes("web")) {
-      return <Briefcase className="w-6 h-6 text-indigo-600" />;
-    } else if (categoryLower.includes("ads") || categoryLower.includes("seo")) {
-      return <Clock className="w-6 h-6 text-indigo-600" />;
-    } else {
-      return <Award className="w-6 h-6 text-indigo-600" />;
-    }
   };
 
   return (
@@ -90,9 +130,7 @@ const Works = () => {
           <h2 className="text-4xl font-bold text-gray-900 mb-4">Our Works</h2>
           <div className="w-20 h-1 bg-indigo-600 mx-auto mb-6 rounded-full"></div>
           <p className="text-gray-700 max-w-3xl mx-auto text-lg mb-8">
-            We deliver exceptional, tailored solutions to elevate your business
-            in the digital landscape. Our expert team ensures precision,
-            innovation, and excellence in every project.
+            Live projects and deployments — click any card to open the site.
           </p>
 
           {/* Category Filter */}
@@ -105,7 +143,7 @@ const Works = () => {
             </div>
 
             <div className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto">
-              {categories.map((category) => (
+              {CATEGORIES.map((category) => (
                 <button
                   key={category}
                   onClick={() => filterWorks(category)}
@@ -122,134 +160,98 @@ const Works = () => {
           </div>
         </div>
 
-        {/* Loading and Error States */}
-        {loading && (
-          <div className="flex justify-center items-center py-8">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
-          </div>
-        )}
-
-        {error && (
-          <div className="bg-red-50 border-l-4 border-red-500 p-4 mb-8 rounded-md shadow-sm">
-            <div className="flex items-center">
-              <div className="flex-shrink-0">
-                <svg
-                  className="h-5 w-5 text-red-500"
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </div>
-              <div className="ml-3">
-                <p className="text-sm text-red-700">{error}</p>
-              </div>
-            </div>
+        {/* Results Count */}
+        {filteredWorks.length > 0 && (
+          <div className="mb-6 text-center">
+            <p className="text-gray-600">
+              Showing {filteredWorks.length} works
+              {activeCategory !== "All" && ` in "${activeCategory}"`}
+            </p>
           </div>
         )}
 
         {/* Works Grid */}
-        {!loading && !error && (
-          <>
-            {/* Results Count */}
-            {filteredWorks.length > 0 && (
-              <div className="mb-6 text-center">
-                <p className="text-gray-600">
-                  Showing {filteredWorks.length} works
-                  {activeCategory !== "All" && ` in "${activeCategory}"`}
-                </p>
-              </div>
-            )}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {filteredWorks.length > 0 ? (
+            filteredWorks.map((work, index) => (
+              <div
+                key={work._id}
+                className="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl flex flex-col"
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
+                {/* Work Image with Overlay */}
+                <div className="relative w-full pt-[60%] overflow-hidden">
+                  <img
+                    src={work.image}
+                    alt={work.title}
+                    className={`absolute top-0 left-0 w-full h-full object-cover transition-transform duration-700 ${
+                      hoveredIndex === index ? "scale-110" : "scale-100"
+                    }`}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src =
+                        "https://via.placeholder.com/600x400?text=Work+Example";
+                    }}
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-60"></div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {filteredWorks.length > 0 ? (
-                filteredWorks.map((work, index) => (
-                  <div
-                    key={work._id}
-                    className="bg-white rounded-xl shadow-lg overflow-hidden transform transition-all duration-300 hover:-translate-y-2 hover:shadow-xl flex flex-col"
-                    onMouseEnter={() => setHoveredIndex(index)}
-                    onMouseLeave={() => setHoveredIndex(null)}
-                  >
-                    {/* Work Image with Overlay */}
-                    <div className="relative w-full pt-[60%] overflow-hidden">
-                      <img
-                        src={work.image}
-                        alt={work.title}
-                        className={`absolute top-0 left-0 w-full h-full object-cover transition-transform duration-700 ${
-                          hoveredIndex === index ? "scale-110" : "scale-100"
-                        }`}
-                        onError={(e) => {
-                          e.target.onerror = null;
-                          e.target.src =
-                            "https://via.placeholder.com/600x400?text=Work+Example";
-                        }}
-                      />
-                      {/* Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-60"></div>
+                  {work.link && (
+                    <a
+                      href={work.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="absolute bottom-4 right-4 bg-white rounded-full p-2 shadow-md hover:bg-indigo-50 transition-colors"
+                    >
+                      <ExternalLink className="w-5 h-5 text-indigo-600" />
+                    </a>
+                  )}
+                </div>
 
-                      {/* External Link */}
-                      {work.link && (
-                        <a
-                          href={work.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="absolute bottom-4 right-4 bg-white rounded-full p-2 shadow-md hover:bg-indigo-50 transition-colors"
-                        >
-                          <ExternalLink className="w-5 h-5 text-indigo-600" />
-                        </a>
-                      )}
-                    </div>
-
-                    {/* Work Content */}
-                    <div className="p-6 flex flex-col flex-grow">
-                      <div className="flex items-center mb-4">
-                        {getIconForCategory(work.category)}
-                        <h3 className="text-xl font-bold text-gray-800 ml-2">
-                          {work.title}
-                        </h3>
-                      </div>
-
-                      <div className="mt-2 mb-4">
-                        <span className="inline-block bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">
-                          {work.category}
-                        </span>
-                      </div>
-
-                      <p className="text-gray-500 text-sm mt-auto">
-                        {new Date(work.createdAt).toLocaleDateString("en-US", {
-                          year: "numeric",
-                          month: "short",
-                          day: "numeric",
-                        })}
-                      </p>
-                    </div>
+                {/* Work Content */}
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex items-center mb-4">
+                    {getIconForCategory(work.category)}
+                    <h3 className="text-xl font-bold text-gray-800 ml-2">
+                      {work.title}
+                    </h3>
                   </div>
-                ))
-              ) : (
-                <div className="col-span-3 text-center py-16">
-                  <p className="text-gray-500 text-lg">
-                    No works found in this category. Try another filter.
+
+                  <div className="mt-2 mb-4">
+                    <span className="inline-block bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1 rounded-full">
+                      {work.category}
+                    </span>
+                  </div>
+
+                  <p className="text-gray-500 text-sm mt-auto">
+                    {new Date(work.createdAt).toLocaleDateString("en-IN", {
+                      year: "numeric",
+                      month: "short",
+                      day: "numeric",
+                    })}
                   </p>
                 </div>
-              )}
-            </div>
-
-            {/* No Results - Show All Works Button */}
-            {filteredWorks.length === 0 && (
-              <div className="mt-8 text-center">
-                <button
-                  onClick={() => filterWorks("All")}
-                  className="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition-colors"
-                >
-                  Show All Works
-                </button>
               </div>
-            )}
-          </>
+            ))
+          ) : (
+            <div className="col-span-3 text-center py-16">
+              <p className="text-gray-500 text-lg">
+                No works found in this category. Try another filter.
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* No Results - Show All Works Button */}
+        {filteredWorks.length === 0 && (
+          <div className="mt-8 text-center">
+            <button
+              onClick={() => filterWorks("All")}
+              className="bg-indigo-600 text-white px-6 py-2 rounded-md hover:bg-indigo-700 transition-colors"
+            >
+              Show All Works
+            </button>
+          </div>
         )}
       </div>
     </section>

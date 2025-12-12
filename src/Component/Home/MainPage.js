@@ -18,12 +18,11 @@ const MainPage = () => {
       <WhyChooseTesod />
       <Serve />
 
-      <Works />
-      <OurWorkVideo />
+      {/* <Works /> */}
+      {/* <OurWorkVideo /> */}
 
-      <TesodCallbackForm />
-      <TestimonialsPage />
-      <Blogtwo />
+      {/* <TesodCallbackForm /> */}
+      {/* <TestimonialsPage /> */}
       {/* <Gallerytwo /> */}
       {/* Uncomment the following line to include DescriptiveCards component */}
       {/* <DescriptiveCards/> */}
